@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<p><a href="{{ url_for('employer') }}">Back to jobs</a></p>
+<h1>Applicants for {{ job.title }}</h1>
+{% for c in ranked %}<article>
+ <h3>{{ loop.index }}. {{ c.name }}: {{ c.score }}%</h3>
+ <p>{{ c.degree }}, {{ c.year }}, CGPA {{ c.cgpa }}<br>{{ c.email }}
+ {% if c.github and c.github.startswith(("http://", "https://")) %}<br><a href="{{ c.github }}" rel="noopener">GitHub</a>{% endif %}</p>
+ <p>Matched: {{ c.matched|join(", ") or "none" }}<br>Missing: {{ c.missing|join(", ") or "none" }}</p>
+</article>{% else %}<p>No applications yet.</p>{% endfor %}
+{% endblock %}

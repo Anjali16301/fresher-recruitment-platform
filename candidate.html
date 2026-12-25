@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your profile</h1>
+<form method="post" enctype="multipart/form-data">
+ <input type="hidden" name="csrf" value="{{ session.csrf }}">
+ <input name="degree" placeholder="Degree and branch" value="{{ p.degree if p }}" required>
+ <input type="number" name="year" placeholder="Graduation year" value="{{ p.year if p }}" required>
+ <input type="number" step="0.01" min="0" max="10" name="cgpa" placeholder="CGPA out of 10" value="{{ p.cgpa if p }}" required>
+ <input name="skills" placeholder="Skills, separated by commas" value="{{ p.skills if p }}" required>
+ <textarea name="projects" placeholder="Describe your projects" required>{{ p.projects if p }}</textarea>
+ <input type="url" name="github" placeholder="GitHub link" value="{{ p.github if p }}">
+ <label>Resume (PDF) <input type="file" name="resume" accept=".pdf"></label>
+ <button>Save profile</button>
+</form>
+<h1>Jobs for you</h1>
+{% for j in jobs %}<article>
+ <h3>{{ j.title }}: {{ j.score }}% match</h3><meter max="100" value="{{ j.score }}"></meter>
+ <p>{{ j.description }}</p>
+ <p>You have: {{ j.matched|join(", ") or "none yet" }}<br>Learn next: {{ j.missing|join(", ") or "nothing missing" }}</p>
+ {% if j.applied %}<b>Applied</b>{% elif j.eligible %}
+ <form method="post" action="{{ url_for('apply', job_id=j.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Apply</button></form>
+ {% else %}<b>Needs CGPA {{ j.min_cgpa }}</b>{% endif %}
+</article>{% else %}<p>Save your profile to see jobs. New jobs appear here once employers post them.</p>{% endfor %}
+{% endblock %}

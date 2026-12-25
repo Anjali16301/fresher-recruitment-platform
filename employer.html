@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Post a job</h1>
+<form method="post">
+ <input type="hidden" name="csrf" value="{{ session.csrf }}">
+ <input name="title" placeholder="Job title" required>
+ <input name="skills" placeholder="Required skills, separated by commas" required>
+ <textarea name="description" placeholder="Job description" required></textarea>
+ <input type="number" step="0.01" min="0" max="10" name="min_cgpa" placeholder="Minimum CGPA (optional)">
+ <button>Post job</button>
+</form>
+<h1>Your jobs</h1>
+{% for j in jobs %}<article><h3>{{ j.title }}</h3><a href="{{ url_for('ranking', job_id=j.id) }}">See ranked applicants</a></article>
+{% else %}<p>Post your first job above.</p>{% endfor %}
+{% endblock %}
